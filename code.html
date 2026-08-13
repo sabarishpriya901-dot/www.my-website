@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0F1115;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .card {
+    max-width: 360px;
+    width: 100%;
+    background: #161920;
+    border: 1px solid #2A2E38;
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 16px auto;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #5EEAD4, #2DD4BF);
+  }
+  h1 {
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    margin: 0 0 4px 0;
+  }
+  .subtitle {
+    color: #8B92A5;
+    font-size: 14px;
+    text-align: center;
+    margin: 0 0 24px 0;
+  }
+  label {
+    color: #8B92A5;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  input {
+    width: 100%;
+    background: #0F1115;
+    border: 1px solid #2A2E38;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  input:focus {
+    outline: none;
+    border-color: #5EEAD4;
+  }
+  button {
+    width: 100%;
+    background: #5EEAD4;
+    color: #0F1115;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #4AD8C2;
+  }
+  .error {
+    color: #F87171;
+    font-size: 13px;
+    margin: -8px 0 12px 0;
+    display: none;
+  }
+  .hint {
+    color: #4A4F5C;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .hint span {
+    color: #8B92A5;
+  }
+  .welcome {
+    display: none;
+    text-align: center;
+  }
+  .checkmark {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #5EEAD4;
+    margin: 0 auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #0F1115;
+  }
+  .logout-btn {
+    background: #1A1D24;
+    color: white;
+    border: 1px solid #2A2E38;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .shake {
+    animation: shake 0.4s;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" id="loginCard">
+    <div class="icon"></div>
+    <h1>Sign in</h1>
+    <p class="subtitle">Enter your ID and password to continue</p>
+
+    <label for="userId">ID</label>
+    <input type="text" id="userId" placeholder="Enter your ID">
+
+    <label for="userPass">Password</label>
+    <input type="password" id="userPass" placeholder="Enter your password">
+
+    <p class="error" id="errorMsg">ID or password is incorrect.</p>
+
+    <button onclick="tryLogin()">Log in</button>
+
+    <p class="hint">Demo login — ID: <span>demo</span> · Password: <span>1234</span></p>
+  </div>
+
+  <div class="card welcome" id="welcomeCard">
+    <div class="checkmark">✓</div>
+    <h1>You're in</h1>
+    <p class="subtitle">Logged in as <span id="loggedInName" style="color:#5EEAD4;"></span></p>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </div>
+
+<script>
+  const VALID_USER = "demo";
+  const VALID_PASS = "1234";
+
+  function tryLogin() {
+    const id = document.getElementById('userId').value;
+    const pass = document.getElementById('userPass').value;
+    const errorMsg = document.getElementById('errorMsg');
+    const loginCard = document.getElementById('loginCard');
+
+    if (id === VALID_USER && pass === VALID_PASS) {
+      errorMsg.style.display = 'none';
+      document.getElementById('loggedInName').textContent = id;
+      loginCard.style.display = 'none';
+      document.getElementById('welcomeCard').style.display = 'block';
+    } else {
+      errorMsg.style.display = 'block';
+      loginCard.classList.add('shake');
+      setTimeout(() => loginCard.classList.remove('shake'), 400);
+    }
+  }
+
+  function logout() {
+    document.getElementById('userId').value = '';
+    document.getElementById('userPass').value = '';
+    document.getElementById('errorMsg').style.display = 'none';
+    document.getElementById('welcomeCard').style.display = 'none';
+    document.getElementById('loginCard').style.display = 'block';
+  }
+
+  // Allow Enter key to submit
+  document.getElementById('userPass').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') tryLogin();
+  });
+</script>
+
+</body>
+</html>
